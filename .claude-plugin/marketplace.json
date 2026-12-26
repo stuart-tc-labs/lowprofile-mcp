@@ -1,0 +1,6 @@
+{
+  "name": "lowprofile",
+  "description": "LowProfile for Claude",
+  "owner": { "name": "LowProfile", "url": "https://lowprofile.io" },
+  "plugins": [{ "name": "lowprofile", "source": "./" }]
+}

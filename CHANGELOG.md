@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.23.0
+
+The first public release.
+
+- The README says what LowProfile and Claude can and can't do, what goes out without asking, and how to stop.
+- The inbox check follows the steps the connector returns, so it is the same with and without this plugin.
+- Longer replies are copied whole, and a check can't end while a thread it found is unread.
+- The troubleshooting skill covers the paid plan, and lists every tool the daily check needs allowed.

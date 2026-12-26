@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "lowprofile": { "type": "http", "url": "https://mcp.lowprofile.io/mcp" }
+  }
+}

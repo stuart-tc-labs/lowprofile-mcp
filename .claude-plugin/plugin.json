@@ -1,0 +1,16 @@
+{
+  "name": "lowprofile",
+  "displayName": "LowProfile",
+  "version": "0.23.0",
+  "description": "Data-broker opt-out: LowProfile sends deletion and opt-out requests from your own Gmail, submits the brokers' web forms, follows up and tracks every outcome. Claude finds the replies in your inbox.",
+  "author": {
+    "name": "LowProfile",
+    "url": "https://lowprofile.io"
+  },
+  "homepage": "https://lowprofile.io",
+  "repository": "https://github.com/stuart-tc-labs/lowprofile-mcp",
+  "privacyPolicyUrl": "https://lowprofile.io/privacy",
+  "termsOfServiceUrl": "https://lowprofile.io/terms",
+  "license": "MIT",
+  "keywords": ["privacy", "data brokers", "opt-out", "gmail"]
+}
