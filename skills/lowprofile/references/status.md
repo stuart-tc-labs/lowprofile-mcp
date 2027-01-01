@@ -35,6 +35,10 @@ Outcomes that need explaining (`undeliverable`: the mail bounced; LowProfile tri
 - `no_further_reply`: the broker acknowledged the request and wrote nothing more by its deadline, so LowProfile
   counts it as done. Never say "removed": the broker didn't say so.
 - `submitted`: LowProfile submitted the web form. Never say "removed": a form doesn't prove deletion.
+- `likely_complete`, `not_confirmed`: the user reads the replies themself (`inboxChecks: false`), so LowProfile
+  can't tell. The first is a broker known to finish from one request; the second is one whose time to answer has
+  passed. Never call either one done: the broker's reply, if any, is in the user's Gmail. Once they have read it,
+  they say in the app what it was (Opt outs, for one broker or several at once).
 - `failed`: LowProfile couldn't submit the web form. It tries again by itself once the form is fixed.
 - `skipped`: not sent, because the user once skipped it, or it lists work addresses only.
 - `cancelled`: not sent, because the broker left LowProfile's list first.
@@ -56,7 +60,7 @@ tabs. `screen` picks the one to open:
 Where the app is displayed, add one line at most: the app is the answer. Where it isn't, relay the
 result's `summary`. `stages` counts the opt-outs that are `queued` (waiting for a send slot), `sent` (no
 answer yet), `in_progress` (the broker has answered and the request is still open), `needs_you` (a detail to add, or an open
-task), `done` and `failed` (closed without reaching the broker). Never count a `failed` one as done.
+task), `done`, `likely_complete` and `not_confirmed` (above), and `failed` (closed without reaching the broker). Count only `done` as done.
 `needsYou` is how many things wait on the user. The result names no broker.
 
 The user changes the profile and settings and decides tasks in the app; Claude never does it for them. A button there

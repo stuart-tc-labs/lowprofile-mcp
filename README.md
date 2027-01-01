@@ -38,6 +38,10 @@ connector, `https://mcp.lowprofile.io/mcp`. It contains no code, scripts or hook
 
 Connecting and looking are free. Having LowProfile send and follow up costs USD 20 a year per profile.
 
+You choose who reads the brokers' replies. If Claude does, LowProfile confirms, answers and follows up for you. If
+you do, connecting Gmail to Claude isn't needed, but LowProfile can't see the replies: it is more work for you, and
+many requests end as likely complete or not confirmed.
+
 A daily inbox check needs a paid Claude plan, which scheduled tasks need. Without one, say "check my
 LowProfile inbox" every day or two.
 

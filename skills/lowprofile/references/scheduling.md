@@ -4,8 +4,8 @@ LowProfile follows up, and closes silent requests, only after a recent inbox che
 user set LowProfile up once and leave it, but it is the user's choice: set it up only when the user asks
 for it, in words or with the app's "Set up a daily check" button (setup's last step, shown
 above every screen once LowProfile has started, and on Settings and Overview), which sends "Set up the daily LowProfile inbox check.". Never create it unprompted. If the user
-turned inbox checks off in the app's Settings (`inboxChecks: false`), don't offer it: they turn checks on
-first.
+reads the replies themself (`inboxChecks: false`), don't offer it: they let Claude read them first, in the
+app's Settings.
 
 Status's `inboxCheckTask` holds the same name, cadence and prompt in every `lowprofile_open` and `lowprofile_status` result.
 
@@ -20,8 +20,8 @@ Before creating it, look at the user's scheduled tasks if Claude can list them, 
 The check-in with `trigger: "scheduled"` is how the app shows that the daily check runs. It also lets out the
 forms that need a confirmation email, a few at a time, which is why the task repeats until `done`.
 
-A run is short when no opt-out is in progress, so the task stays on every day. If the user later turns inbox checks
-off, each run stops at `INBOX_CHECK_OFF` and says so in one line; the user can delete the task.
+A run is short when no opt-out is in progress, so the task stays on every day. If the user later chooses to read the replies
+themself, each run stops at `INBOX_CHECK_OFF` and says so in one line; the user can delete the task.
 
 The user approves the task: Claude can't schedule it alone. Where Claude can run a task on demand, offer to
 run it once now: the user can approve its tools while they are there, and the app's step goes away.

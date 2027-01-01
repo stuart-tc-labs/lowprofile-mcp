@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0
+
+- You can read the brokers' replies yourself instead of letting Claude do it. The skill explains that choice, and
+  the two outcomes it brings: likely complete and not confirmed.
+- In the app you can then say what a broker wrote, for one broker or several at once, and have LowProfile send your
+  details to one that asked for them.
+
 ## 0.23.1
 
 - The plugin's repository moved to `tcsc-labs/lowprofile-mcp`. If you installed it from the earlier address,

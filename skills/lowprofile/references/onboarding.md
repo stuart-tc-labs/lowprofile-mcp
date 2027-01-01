@@ -17,15 +17,26 @@ account's `address`. Ask them to make sure Claude's Gmail connector uses the Goo
 Where the app doesn't show (the result is only JSON, as in a host without apps), say that LowProfile is
 set up in its app in Claude, and stop. Never enter details or start sending for them.
 
+## Who reads the replies
+
+The plan asks who reads the brokers' replies. **Claude reads them** is the recommended choice, and needs Claude's
+Gmail connector. With **I'll read them myself** (`inboxChecks: false`), LowProfile never sees a reply: it sends no
+follow-ups, emails the brokers whose web form needs a mailed link, and ends many requests as `likely_complete` or
+`not_confirmed`. The user looks for replies in Gmail and, on a broker's screen in the app, says what it wrote; for
+one that asks for their details, the app can send LowProfile's reply. It is their choice
+in the app, and they can change it in Settings. If they ask which to pick, say that reading takes much less work
+from them.
+
 ## The daily inbox check
 
-After that the app shows setup's last step: a daily inbox check. Without inbox checks, follow-ups wait, and
+When Claude reads the replies, the app then shows setup's last step: a daily inbox check. Without inbox checks, follow-ups wait, and
 so do web forms whose broker confirms by email. The user picks one in the app:
 
 - **Set up a daily check**: sends "Set up the daily LowProfile inbox check.". Set it up
   ([scheduling](scheduling.md)). It needs a paid Claude plan.
 - **I'll ask Claude myself**: the step goes away, and Claude checks when the user asks. That is the way on
   Claude's free plan.
+- **I'll read the replies myself**: the choice above, made now.
 
 It stays the user's choice: create the task only when they ask, in words or with that button. Once LowProfile has started,
 say in two sentences that the daily check is the one step left in the app, and that replies then arrive over
