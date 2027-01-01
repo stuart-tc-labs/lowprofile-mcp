@@ -11,6 +11,10 @@ from a broker that says it has no record gets `record_reply` (asks it to confirm
 without deletion gets `deletion_reply`, and a refusal gets `reassertion_reply` (once each). A broker
 whose form LowProfile submitted can ask for details too, and is answered the same way.
 
+Some brokers can't find a person without one more detail, such as a LinkedIn URL. While the profile lacks it,
+LowProfile sends that broker nothing and lists "Add your LinkedIn URL" with the tasks. The user adds it on the
+Profile screen, and the request then goes by itself. Never make a detail up for them.
+
 **The user decides tasks in the LowProfile app.** Claude gets counts only: `openTasks` in status, and
 `needsYou` in `lowprofile_open`'s result, never which brokers they are or what they wrote. When the user
 asks what LowProfile needs from them, or status `next` has `resolve_tasks`, call `lowprofile_open` (the

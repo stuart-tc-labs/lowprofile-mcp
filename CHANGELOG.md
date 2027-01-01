@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.1
+
+- The plugin's repository moved to `tcsc-labs/lowprofile-mcp`. If you installed it from the earlier address,
+  add the marketplace again with the command in the README.
+- The skill explains requests that wait for a detail only you can give, such as your LinkedIn URL.
+
 ## 0.23.0
 
 The first public release.

@@ -12,13 +12,13 @@ minutes, so the user asks for it when they are there.
 | `upgrade` | They are on the free plan (`plan` is `free`), their plan lapsed (`lapsed`), or LowProfile was never allowed to send from their Gmail: it sends and follows up only on the paid plan | Call `lowprofile_upgrade` and give them its link as it is: they pay there if a payment is due (USD 20 a year per profile), then allow sending |
 | `set_profile`, `activate` | Setup isn't finished | `lowprofile_open` ([onboarding](onboarding.md)) |
 | `check_inbox` | An inbox check is due: a form's confirmation email is waiting to be read, or there was no recent check and follow-ups and closes are on hold | Run the [inbox check](inbox-check.md); if no daily task is set up, the user can ask for one ([scheduling](scheduling.md)) |
-| `resolve_tasks` | `openTasks` brokers are waiting on their decision | Offer once to open the app, where they decide ([tasks](tasks.md)); they can wait |
+| `resolve_tasks` | `openTasks` things are waiting on them: a decision, or a detail a broker needs | Offer once to open the app, where they decide or add it ([tasks](tasks.md)); they can wait |
 
 Then the summary:
 
 - `paused`: sending is paused by the user's choice.
 - `counts.email` (requests sent by email) and `counts.form` (web forms LowProfile submits itself):
-  `queued`, `awaiting` (waiting for the broker), `needsUser` (has a task), `closed`, and the closed ones
+  `queued`, `awaiting` (waiting for the broker), `needsUser` (has a task, or waits for a detail the user hasn't given), `closed`, and the closed ones
   by `outcomes`.
 - `nextSendAt` and `inboxCheckedThrough` (the last inbox check), in the user's `timezone`.
 - `mailbox.matched: false`: no inbox check has yet found a reply in one of LowProfile's own threads.
@@ -36,8 +36,7 @@ Outcomes that need explaining (`undeliverable`: the mail bounced; LowProfile tri
   counts it as done. Never say "removed": the broker didn't say so.
 - `submitted`: LowProfile submitted the web form. Never say "removed": a form doesn't prove deletion.
 - `failed`: LowProfile couldn't submit the web form. It tries again by itself once the form is fixed.
-- `skipped`: not sent, because the user once skipped it, the profile lacks what it needs, or it lists work
-  addresses only.
+- `skipped`: not sent, because the user once skipped it, or it lists work addresses only.
 - `cancelled`: not sent, because the broker left LowProfile's list first.
 
 ## The app
@@ -56,9 +55,9 @@ tabs. `screen` picks the one to open:
 
 Where the app is displayed, add one line at most: the app is the answer. Where it isn't, relay the
 result's `summary`. `stages` counts the opt-outs that are `queued` (waiting for a send slot), `sent` (no
-answer yet), `in_progress` (the broker has answered and the request is still open), `needs_you` (an open
+answer yet), `in_progress` (the broker has answered and the request is still open), `needs_you` (a detail to add, or an open
 task), `done` and `failed` (closed without reaching the broker). Never count a `failed` one as done.
-`needsYou` is how many tasks wait on the user. The result names no broker.
+`needsYou` is how many things wait on the user. The result names no broker.
 
 The user changes the profile and settings and decides tasks in the app; Claude never does it for them. A button there
 can also send the user's request to this conversation ("Help me troubleshoot LowProfile."): treat it as typed, with the same

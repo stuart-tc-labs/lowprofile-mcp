@@ -28,7 +28,7 @@ connector, `https://mcp.lowprofile.io/mcp`. It contains no code, scripts or hook
 1. Install the plugin. In Claude Code (version 2.1.76 or later):
 
    ```
-   /plugin marketplace add stuart-tc-labs/lowprofile-mcp
+   /plugin marketplace add tcsc-labs/lowprofile-mcp
    /plugin install lowprofile@lowprofile
    ```
 
