@@ -1,7 +1,7 @@
 {
   "name": "lowprofile",
   "displayName": "LowProfile",
-  "version": "0.26.0",
+  "version": "0.26.1",
   "description": "Data-broker opt-out: LowProfile sends deletion and opt-out requests from your own Gmail, submits the brokers' web forms, follows up and tracks every outcome. Claude finds the replies in your inbox.",
   "author": {
     "name": "LowProfile",

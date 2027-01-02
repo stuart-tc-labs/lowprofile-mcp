@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.1
+
+- In the free version, each broker has two buttons at most: its opt-out form, and an email to it.
+
 ## 0.26.0
 
 - Opting out by hand is a free version with a screen of its own. It lists each broker's own opt-out routes, and the

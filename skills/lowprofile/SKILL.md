@@ -94,7 +94,7 @@ something isn't working.
 | "How's it going?", "show me my opt-outs" | `lowprofile_open` (`overview`, or `requests` for the list by stage) ([status](references/status.md)) |
 | "What did this broker say?" | `lowprofile_open` with `screen: "requests"`, or `request` with the `broker` slug when the user named it ([status](references/status.md#one-broker)) |
 | "What has LowProfile done?", "show the activity" | `lowprofile_open` with `screen: "activity"` |
-| "Can I do it myself?", or a free account wants to opt out without paying | `lowprofile_open`: in setup's second step, "Or opt out by hand, for free" opens the free version, which lists each broker's own opt-out form, privacy page and mailbox. The inbox check tracks the replies of the brokers the user opened there; LowProfile sends nothing |
+| "Can I do it myself?", or a free account wants to opt out without paying | `lowprofile_open`: in setup's second step, "Or opt out by hand, for free" opens the free version, which lists each broker's own opt-out form and email. The inbox check tracks the replies of the brokers the user opened there; LowProfile sends nothing |
 | "Update my profile", "pause", "resume", "change my settings" | `lowprofile_open` with `screen` `profile` or `settings`: the user makes the change in the app |
 | The scheduled task, or "check my inbox" | [inbox check](references/inbox-check.md) |
 | "Anything for me?", or there are open tasks | `lowprofile_open`: the user decides tasks in the app ([tasks](references/tasks.md)) |
