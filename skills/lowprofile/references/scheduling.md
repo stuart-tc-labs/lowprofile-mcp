@@ -2,7 +2,7 @@
 
 LowProfile follows up, and closes silent requests, only after a recent inbox check. A daily task lets the
 user set LowProfile up once and leave it, but it is the user's choice: set it up only when the user asks
-for it, in words or with the app's "Check setup" button (in setup, on Overview and in Settings), which sends
+for it, in words or with the app's "Check setup" button (in setup and in Settings; Fix on Overview), which sends
 "Check my LowProfile email setup, and set up the daily inbox check if it isn't there." Never create it unprompted. If the user
 reads the replies themself (`inboxChecks: false`), don't offer it: they let Claude read them first, in the
 app's Settings.

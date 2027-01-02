@@ -53,7 +53,7 @@ LowProfile inbox" every day or two.
 
 ## Stop, or check what was done
 
-- **Pause:** turn Sending off in the app's Settings. Inbox checks have their own switch there.
+- **Pause:** turn Sending off in the app's Settings. Inbox checks are turned off there too, beside Email setup.
 - **Take back permission to send:** remove LowProfile in your
   [Google Account](https://myaccount.google.com/connections).
 - **Delete everything:** say "Delete my LowProfile account". Claude gives you a link to a page that shows

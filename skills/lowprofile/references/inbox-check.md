@@ -43,7 +43,7 @@ answered. Say that the profile's replies can't be read here until Gmail is conne
 
 ## Checking the email setup
 
-The app's "Check setup" button asks for this, in setup, on Overview and in Settings. Call `lowprofile_status` (with
+The app's "Check setup" button asks for this, in setup and in Settings, and so does the Fix button on Overview. Call `lowprofile_status` (with
 `profile` when the message names one) and follow its `emailSetupSteps`. They find out three things: whether Claude's Gmail
 connector reads the mailbox LowProfile sends from, whether Claude can create scheduled tasks, and whether the
 [daily check](scheduling.md) is one of them. `lowprofile_report_email_setup` records the result; the app shows it.

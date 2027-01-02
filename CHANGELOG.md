@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.2
+
+- The app's screens are shorter, and the skills name their buttons as they now read.
+
 ## 0.26.1
 
 - In the free version, each broker has two buttons at most: its opt-out form, and an email to it.
