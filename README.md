@@ -36,7 +36,7 @@ connector, `https://mcp.lowprofile.io/mcp`. It contains no code, scripts or hook
 2. Connect Claude's Gmail connector to the same Google account.
 3. Say "Get started with LowProfile". Fill in the short form in the LowProfile app and press Handle for me.
 
-Connecting and looking are free. Having LowProfile send and follow up costs USD 20 a year per profile.
+Connecting, looking and opting out by hand are free. Having LowProfile send and follow up costs USD 20 a year per profile.
 
 You choose who reads the brokers' replies. If Claude does, LowProfile confirms, answers and follows up for you. If
 you do, connecting Gmail to Claude isn't needed, but LowProfile can't see the replies: it is more work for you, and

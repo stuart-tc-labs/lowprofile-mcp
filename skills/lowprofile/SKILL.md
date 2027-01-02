@@ -46,7 +46,7 @@ Gmail's `search_threads` and `get_thread`**. Without both, never call `lowprofil
 is waiting: go straight to [what to do](#what-to-do). Don't check in either:
 
 - when the user asks to pause, stop or delete: do that, and leave it there;
-- for an added profile in `profiles`, before [its Gmail test](references/inbox-check.md#an-added-profile) has
+- for an added profile in `profiles`, before [its email setup check](references/inbox-check.md#an-added-profile) has
   passed in this conversation. Then check in with its `profile`.
 
 Otherwise, the first time LowProfile comes up in a conversation, call `lowprofile_check_in` once, before anything
@@ -67,6 +67,14 @@ Keep going until `done`, also in a scheduled run, and without telling the user a
 wants something else first, answer them, then go on. Stopping early loses nothing: the forms not yet sent
 wait for the next check-in.
 
+## The email setup
+
+LowProfile can't see whether Claude can read the user's Gmail, run scheduled tasks, or has the daily check. When
+the user asks to check their email setup, find out and report it: call `lowprofile_status`, follow its
+`emailSetupSteps`, and end with `lowprofile_report_email_setup` ([how](references/inbox-check.md#checking-the-email-setup)).
+Don't start it unasked, except before an added profile's check-in. When a check-in says forms wait because you couldn't
+read Gmail and it may be connected by now, do the Gmail steps alone and report `access`.
+
 ## If tools are missing
 
 - LowProfile tools: ask the user to connect LowProfile (its plugin page, or Settings → Connectors) and
@@ -77,8 +85,8 @@ wait for the next check-in.
 ## What to do
 
 The LowProfile app is where the user sets up, sees progress and changes anything. For nearly every
-request, call `lowprofile_open` on the screen that fits, add one line at most, and stop. Use
-`lowprofile_status` when something isn't working.
+request, call `lowprofile_open` on the screen that fits, add one line at most, and stop. Use `lowprofile_status` when
+something isn't working.
 
 | Situation | Do |
 |---|---|
@@ -86,14 +94,14 @@ request, call `lowprofile_open` on the screen that fits, add one line at most, a
 | "How's it going?", "show me my opt-outs" | `lowprofile_open` (`overview`, or `requests` for the list by stage) ([status](references/status.md)) |
 | "What did this broker say?" | `lowprofile_open` with `screen: "requests"`, or `request` with the `broker` slug when the user named it ([status](references/status.md#one-broker)) |
 | "What has LowProfile done?", "show the activity" | `lowprofile_open` with `screen: "activity"` |
-| "Can I do it myself?", or a free account wants to opt out without paying | `lowprofile_open`: before starting, the app lists each broker's privacy mailbox, and its own opt-out form and privacy page where it has them |
+| "Can I do it myself?", or a free account wants to opt out without paying | `lowprofile_open`: in setup's second step, "Or opt out by hand, for free" opens the free version, which lists each broker's own opt-out form, privacy page and mailbox. The inbox check tracks the replies of the brokers the user opened there; LowProfile sends nothing |
 | "Update my profile", "pause", "resume", "change my settings" | `lowprofile_open` with `screen` `profile` or `settings`: the user makes the change in the app |
 | The scheduled task, or "check my inbox" | [inbox check](references/inbox-check.md) |
 | "Anything for me?", or there are open tasks | `lowprofile_open`: the user decides tasks in the app ([tasks](references/tasks.md)) |
 | Setting up the daily check, or the user has just pressed Handle for me | [scheduling](references/scheduling.md) |
 | Opting out another person, or another Gmail address | `lowprofile_add_profile`: give the user its link as it is |
 | "Delete my account", "remove this profile" | `lowprofile_delete_account`, with `profile` for an added one: give the user its link as it is |
-| "Test whether you can read my Gmail for LowProfile" | [inbox check](references/inbox-check.md#testing-gmail-access) |
+| "Check my LowProfile email setup, and set up the daily inbox check if it isn't there." | [the email setup](#the-email-setup) |
 | Something isn't working, "help me troubleshoot", or a question about billing | The `lowprofile-troubleshooting` skill |
 | A request that came from a button in the app | The same as if the user had typed it |
 | A LowProfile tool returns an error | [errors](references/errors.md) |

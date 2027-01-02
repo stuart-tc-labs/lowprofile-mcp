@@ -52,7 +52,7 @@ these in order; each has one fix.
    `lowprofile_check_in` and `lowprofile_check_inbox`. Gmail's other tools stay on *Always ask*.
 4. **The task runs and finds nothing.** Run a check now (lowprofile skill, inbox check). Neither `queries`
    nor `lookups` means nothing is waiting for mail, which is fine. Searches that find no thread mean no broker
-   has answered yet, or the Gmail connector reads another account: run the skill's Gmail access test.
+   has answered yet, or the Gmail connector reads another account: run the skill's email setup check.
 5. **The label is missing.** The `lowprofile` label is a convenience and never stops a check. It needs
    the three label tools on *Always allow*.
 
@@ -74,7 +74,7 @@ Answer from the result meanwhile.
 
 ## Billing
 
-Connecting and looking are free. Having LowProfile send and follow up costs USD 20 a year per profile, paid
+Connecting, looking and opting out by hand are free. Having LowProfile send and follow up costs USD 20 a year per profile, paid
 through Stripe. Status's `plan` is `free`, `paid` or `lapsed`; `lowprofile_upgrade` gives the link to pay. For a
 question about a charge, a refund or cancelling, the user writes to the address on
 [lowprofile.io/privacy](https://lowprofile.io/privacy). Deleting the account also ends the subscription.

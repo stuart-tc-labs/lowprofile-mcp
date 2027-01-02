@@ -12,7 +12,8 @@ In a check-in session ([SKILL.md](../SKILL.md#check-in-first)), run one check ea
 Label as you go, and report once, at the end.
 
 If `search_threads` or `get_thread` is missing or refused, stop and say so. Never send `done: true` for mail you
-couldn't search or read.
+couldn't search or read. When the user is there, also report it: `lowprofile_report_email_setup` with `access`
+`"no"`, and the `profile` being checked. LowProfile then holds the forms whose confirmation emails nobody could read.
 
 ## Label the broker threads
 
@@ -27,28 +28,29 @@ remove one. When a label tool is missing, refused or fails, skip labeling and fi
 
 - **A scheduled run**: what its prompt asks for, and nothing more.
 - **A check the user asked for**: how many replies were found, how many requests closed and with what outcome, how
-  many replies LowProfile is sending, and how many tasks wait in the app.
+  many replies LowProfile is sending, and how many tasks wait in the app. On the free version (status's `byHand`
+  has counts): how many replies were found, and how many opt-outs are done or need attention.
 
 Give counts. Never name a broker or repeat its words. When the user is there and expected a reply that wasn't
-found, mention spam: the Gmail connector never returns it.
+found, mention spam: the check leaves it out. Mail in Trash is searched, so a deleted reply still counts.
 
 ## An added profile
 
 Each added profile is another person's Gmail, with an inbox check of its own: the same check, with that address as
 `profile` on every LowProfile call. It works only when a Gmail connector here reads that person's mailbox, so run
-the test below first. Otherwise neither check nor check in: a check of the wrong mailbox would record that no broker
+the check below first. Otherwise neither check nor check in: a check of the wrong mailbox would record that no broker
 answered. Say that the profile's replies can't be read here until Gmail is connected with its address.
 
-## Testing Gmail access
+## Checking the email setup
 
-The app's "Test it" buttons send "Test whether you can read my Gmail for LowProfile." The test finds out whether
-Claude's Gmail connector reads the mailbox LowProfile sends from:
+The app's "Check setup" button asks for this, in setup, on Overview and in Settings. Call `lowprofile_status` (with
+`profile` when the message names one) and follow its `emailSetupSteps`. They find out three things: whether Claude's Gmail
+connector reads the mailbox LowProfile sends from, whether Claude can create scheduled tasks, and whether the
+[daily check](scheduling.md) is one of them. `lowprofile_report_email_setup` records the result; the app shows it.
+Read no subject or text for it. It is no check-in and sends nothing.
 
-1. `lowprofile_status` gives the `address` (with `profile` when the message names one).
-2. `search_threads` with `in:sent "LP-"`: every request's subject carries a reference that begins `LP-`.
-3. Open one thread found with `get_thread` and compare the `sender` of the message sent with `address`. Search
-   results can show an altered address, so don't judge by them.
-
-The same address: say in one line that Claude can read the Gmail LowProfile sends from. Another address: say the
-Gmail connector should be connected with `address` instead. Nothing found: when status's `counts.email` has none
-`awaiting`, `needsUser` or `closed`, say it is too early to tell; otherwise treat it as another address. Don't name the thread's broker.
+`emailAccess.status` is about Gmail: `works`; `not_connected` (Claude has no Gmail connector, or it fails);
+`other_account` (it reads another Gmail, and should be connected with `address` instead); or `unknown` (not
+checked, or nothing shows whose Gmail it is). `emailSetup.dailyCheck` is about the schedule: `running` (a scheduled check
+arrived), `set_up`, `not_set_up`, `unavailable` (no scheduled tasks here) or `unknown`. `emailSetupSteps` is null when the
+user reads the replies themself: there is nothing to check.

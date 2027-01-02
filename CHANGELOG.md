@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.26.0
+
+- Opting out by hand is a free version with a screen of its own. It lists each broker's own opt-out routes, and the
+  inbox check tracks the replies of the brokers you opened. LowProfile sends nothing for it.
+
+## 0.25.0
+
+- Setup now checks your email setup with one button: whether Claude can read the Gmail your requests are sent from,
+  whether it can run scheduled tasks, and whether the daily inbox check is set up. Claude sets that check up if it
+  isn't there, after you approve it. What didn't pass you can fix or skip, and that
+  decides what LowProfile can do for you: skip reading your Gmail, for example, and you read the brokers' replies yourself. Claude searches for mail to or from your address, or
+  else looks up who sent one message in your Sent mail, and reads no subject or text.
+- Without a daily inbox check, or when Claude can't read that Gmail, brokers that confirm a web form by email get an
+  email instead where they take one; the other forms wait for your own check. The app has a "Check my email now" button for it.
+- Inbox checks also find replies you have moved to Trash.
+
 ## 0.24.0
 
 - You can read the brokers' replies yourself instead of letting Claude do it. The skill explains that choice, and
